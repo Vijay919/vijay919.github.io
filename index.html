@@ -5,32 +5,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YT Autopilot</title>
 <meta name="description" content="YT Autopilot is a personal desktop tool that uploads the owner's own gaming videos and Shorts to their YouTube channel.">
-<link rel="stylesheet" href="style.css">
+<style>
+:root{--bg:#0a0b14;--panel:#121426;--line:#23264a;--text:#e6e8f5;--muted:#9aa0c3;--neon:#00e5ff;--pink:#ff2bd6;--lime:#7cff6b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.65;color:var(--text);
+background:radial-gradient(1200px 600px at 10% -10%,rgba(0,229,255,.18),transparent 60%),radial-gradient(900px 500px at 110% 10%,rgba(255,43,214,.16),transparent 60%),var(--bg);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+a{color:var(--neon);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(10,11,20,.75);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+.logo:hover{text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,var(--neon),var(--pink));box-shadow:0 0 18px rgba(0,229,255,.5);font-style:normal;color:#0a0b14;font-size:14px}
+.links a{margin-left:20px;color:var(--muted);font-weight:600;font-size:.95rem}
+.links a.on,.links a:hover{color:var(--text);text-decoration:none}
+.hero{padding:84px 0 56px;text-align:center}
+.tag{display:inline-block;padding:4px 12px;border:1px solid rgba(124,255,107,.4);border-radius:999px;color:var(--lime);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(124,255,107,.07)}
+h1{font-size:clamp(2.3rem,6vw,3.8rem);line-height:1.1;margin:18px 0 14px;font-weight:900;letter-spacing:-.02em}
+.grad{background:linear-gradient(90deg,var(--neon),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(0,229,255,.35))}
+.lead{color:var(--muted);font-size:1.15rem;max-width:620px;margin:0 auto}
+.btns{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:12px 22px;border-radius:10px;font-weight:700;border:1px solid var(--line);color:var(--text);background:var(--panel)}
+.btn.main{border:0;color:#0a0b14;background:linear-gradient(90deg,var(--neon),var(--pink));box-shadow:0 6px 28px rgba(255,43,214,.3)}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+h2{font-size:1.35rem;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+h2:before{content:"";width:6px;height:22px;border-radius:3px;background:linear-gradient(var(--neon),var(--pink));box-shadow:0 0 10px var(--neon)}
+section{margin:0 0 22px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent),var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0 0 22px}
+.step{position:relative;padding-top:54px}
+.step b{position:absolute;top:22px;left:28px;font-size:.8rem;letter-spacing:.14em;color:var(--neon)}
+.step h3{margin:0 0 6px;font-size:1.1rem}
+.step p{margin:0;color:var(--muted)}
+.step:hover{border-color:rgba(0,229,255,.5);box-shadow:0 0 0 1px rgba(0,229,255,.2),0 10px 40px rgba(0,229,255,.08)}
+p,li{color:#c9cde6}ul,ol{padding-left:20px}li{margin:6px 0}
+strong{color:var(--text)}
+code{font-family:Consolas,"Cascadia Code",monospace;font-size:.88em;background:#0b0d1d;border:1px solid var(--line);color:var(--lime);padding:2px 7px;border-radius:6px;word-break:break-all}
+.pill{display:inline-flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pill span{font-size:.82rem;padding:4px 10px;border-radius:999px;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.3);color:var(--neon)}
+.doc-head{padding:64px 0 30px}
+.doc-head h1{font-size:clamp(2rem,5vw,3rem);margin:12px 0 6px}
+.meta{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 40px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:560px){.links a{margin-left:14px}.card{padding:22px 20px}.step b{left:20px}.hero{padding:60px 0 40px}}
+</style>
 </head>
 <body>
-<nav><a href="./">Home</a><a href="privacy.html">Privacy Policy</a></nav>
+<nav><div class="wrap"><a class="logo" href="./"><i>&#9654;</i>YT Autopilot</a><div class="links"><a class="on" href="./">Home</a><a href="privacy.html">Privacy</a></div></div></nav>
 
-<h1>YT Autopilot</h1>
-<p class="sub">A personal tool that uploads my own gaming videos and Shorts to my YouTube channel.</p>
+<header class="hero"><div class="wrap">
+  <span class="tag">Personal project</span>
+  <h1>Record. Clip. <span class="grad">Upload.</span></h1>
+  <p class="lead">YT Autopilot is a personal tool that uploads my own gaming videos and AI-cut Shorts to my own YouTube channel, straight from my PC.</p>
+  <div class="btns"><a class="btn main" href="#how">How it works</a><a class="btn" href="privacy.html">Privacy Policy</a></div>
+</div></header>
 
-<h2>What it does</h2>
-<p>YT Autopilot runs on my own Windows PC. It watches my game recordings folder and, for each finished recording, it:</p>
-<ol>
-  <li>Finds the best moments in the video (sound spikes, fast on-screen action and, optionally, spoken hype words), all analysed locally on the PC.</li>
-  <li>Cuts those moments into vertical Shorts.</li>
-  <li>Uploads the full video and the Shorts to my own YouTube channel using the official YouTube Data API v3, with the titles, descriptions, tags and schedule I set.</li>
-</ol>
+<main class="wrap">
+  <h2 id="how">How it works</h2>
+  <div class="grid">
+    <div class="card step"><b>STEP 01</b><h3>Find the highlights</h3><p>Scans each finished recording for sound spikes, fast on-screen action and optional hype words. All analysis runs locally on the PC.</p></div>
+    <div class="card step"><b>STEP 02</b><h3>Cut the Shorts</h3><p>Turns the best moments into vertical 1080&times;1920 Shorts, encoded on the PC's own GPU.</p></div>
+    <div class="card step"><b>STEP 03</b><h3>Upload on schedule</h3><p>Uploads the full video and the Shorts to my channel through the official YouTube Data API v3, with my titles, tags and schedule.</p></div>
+  </div>
 
-<h2>Who it is for</h2>
-<p>This is a personal, non-commercial project. It is used only by its owner to publish their own content to their own channel. It is not offered as a service to the public, and there is nothing to sign up for or buy.</p>
+  <section class="card">
+    <h2>Who it is for</h2>
+    <p>This is a personal, non-commercial project. It is used only by its owner to publish their own content to their own channel. It is not offered as a service to the public, and there is nothing to sign up for or buy.</p>
+  </section>
 
-<h2>Google account access</h2>
-<p>YT Autopilot asks Google for one permission only: <code>https://www.googleapis.com/auth/youtube.upload</code>, which lets it upload videos to the signed-in YouTube channel. It cannot read, edit or delete existing videos, comments, playlists or any other account data.</p>
-<p>The sign-in token is stored only on the owner's PC. No Google user data is sent to any server run by this project, and nothing is sold or shared. Full details are in the <a href="privacy.html">Privacy Policy</a>.</p>
+  <section class="card">
+    <h2>Google account access</h2>
+    <p>YT Autopilot asks Google for one permission only:</p>
+    <p><code>https://www.googleapis.com/auth/youtube.upload</code></p>
+    <p>It lets the app upload videos to the signed-in YouTube channel. It cannot read, edit or delete existing videos, comments, playlists or any other account data.</p>
+    <div class="pill"><span>Upload scope only</span><span>Token stays on your PC</span><span>Nothing sold or shared</span></div>
+    <p style="margin-bottom:0">Full details are in the <a href="privacy.html">Privacy Policy</a>.</p>
+  </section>
 
-<h2>Contact</h2>
-<p>Questions: <a href="mailto:vijayaragavan339@gmail.com">vijayaragavan339@gmail.com</a></p>
+  <section class="card">
+    <h2>Contact</h2>
+    <p style="margin:0">Questions: <a href="mailto:YOUR_EMAIL_HERE">YOUR_EMAIL_HERE</a></p>
+  </section>
+</main>
 
-<footer>YT Autopilot &middot; <a href="privacy.html">Privacy Policy</a> &middot; YouTube is a trademark of Google LLC. This project is not affiliated with or endorsed by Google or YouTube.</footer>
+<footer><div class="wrap"><span>&copy; 2026 YT Autopilot &middot; <a href="privacy.html">Privacy Policy</a></span><span>YouTube is a trademark of Google LLC. Not affiliated with or endorsed by Google or YouTube.</span></div></footer>
 </body>
 </html>
